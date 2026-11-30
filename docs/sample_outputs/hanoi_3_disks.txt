@@ -1,0 +1,41 @@
+========================================================================
+PROBLEM 1 - TOWER OF HANOI (3 disks)
+========================================================================
+Source peg: A   Destination peg: C   Auxiliary peg: B
+
+How the recursion works
+  To move k disks from SOURCE to DESTINATION using AUXILIARY:
+    1. Move the top k-1 disks SOURCE -> AUXILIARY   (smaller problem)
+    2. Move disk k (the biggest of them) SOURCE -> DESTINATION
+    3. Move the k-1 disks AUXILIARY -> DESTINATION  (smaller problem)
+  Base case: with 0 disks there is nothing to move.
+  Every call solves T(k) = 2*T(k-1) + 1, which gives 2^k - 1 moves.
+
+Moves:
+  Move 1: disk 1 from A to C (auxiliary: B)
+  Move 2: disk 2 from A to B (auxiliary: C)
+  Move 3: disk 1 from C to B (auxiliary: A)
+  Move 4: disk 3 from A to C (auxiliary: B)
+  Move 5: disk 1 from B to A (auxiliary: C)
+  Move 6: disk 2 from B to C (auxiliary: A)
+  Move 7: disk 1 from A to C (auxiliary: B)
+
+Initial arrangement:
+   #        |        |   
+  ###       |        |   
+ #####      |        |   
+=======  =======  =======
+   A        B        C   
+
+Final arrangement:
+   |        |        #   
+   |        |       ###  
+   |        |      ##### 
+=======  =======  =======
+   A        B        C   
+
+Total moves made           : 7
+Theoretical minimum 2^n - 1: 2^3 - 1 = 7
+Counts agree               : YES
+Every move legal (replayed on 3 stacks): YES
+Stack-based (non-recursive) solver gives the same moves: YES

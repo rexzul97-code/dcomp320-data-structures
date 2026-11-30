@@ -1,0 +1,51 @@
+========================================================================
+PROBLEM 2 - BINARY TREE TRAVERSALS (tree from the assignment)
+========================================================================
+Nodes: 31   Levels: 5   Root: 1
+
+Structure (parent -> left, right):
+    1 ->  2,  3
+    2 ->  4,  5
+    3 ->  6,  7
+    4 ->  8,  9
+    5 -> 10, 11
+    6 -> 12, 13
+    7 -> 14, 15
+    8 -> 16, 17
+    9 -> 18, 19
+   10 -> 20, 21
+   11 -> 22, 23
+   12 -> 24, 25
+   13 -> 26, 27
+   14 -> 28, 29
+   15 -> 30, 31
+
+Pre-order traversal
+   Rule: Visit the ROOT first, then the LEFT subtree, then the RIGHT subtree.
+    1  2  4  8 16 17  9 18 19  5 10 20 21 11 22 23
+    3  6 12 24 25 13 26 27  7 14 28 29 15 30 31
+
+In-order traversal
+   Rule: Visit the LEFT subtree, then the ROOT, then the RIGHT subtree.
+   16  8 17  4 18  9 19  2 20 10 21  5 22 11 23  1
+   24 12 25  6 26 13 27  3 28 14 29  7 30 15 31
+
+Post-order traversal
+   Rule: Visit the LEFT subtree, then the RIGHT subtree, and the ROOT last.
+   16 17  8 18 19  9  4 20 21 10 22 23 11  5  2 24
+   25 12 26 27 13  6 28 29 14 30 31 15  7  3  1
+
+Level-order traversal
+   Rule: Visit nodes level by level, left to right, using a QUEUE.
+    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+   17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+
+Recursive vs iterative (own Stack) results are identical:
+   Pre-order  : YES
+   In-order   : YES
+   Post-order : YES
+
+Notes
+   Recursive traversal uses the program's call stack; iterative traversal uses
+   an explicit Stack that we control. Level-order uses a QUEUE (FIFO): visit a
+   node, enqueue its children, dequeue the next node.

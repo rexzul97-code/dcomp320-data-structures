@@ -1,0 +1,128 @@
+========================================================================
+PROBLEM 4 - GRAPH ALGORITHMS: FIGURE 1
+========================================================================
+Vertices (12): A, B, C, D, E, F, G, H, I, J, K, L
+Edges    (19): A-D(4), B-C(2), B-D(8), C-E(5), C-J(10), D-F(6), D-G(3), D-H(9), D-K(6), E-H(4), E-I(9), E-J(2), F-G(1), F-K(7), G-K(4), H-I(3), H-K(6), I-J(7), J-L(1)
+
+Adjacency list:
+A -> D(4)
+B -> C(2), D(8)
+C -> B(2), E(5), J(10)
+D -> A(4), B(8), F(6), G(3), H(9), K(6)
+E -> C(5), H(4), I(9), J(2)
+F -> D(6), G(1), K(7)
+G -> D(3), F(1), K(4)
+H -> D(9), E(4), I(3), K(6)
+I -> E(9), H(3), J(7)
+J -> C(10), E(2), I(7), L(1)
+K -> D(6), F(7), G(4), H(6)
+L -> J(1)
+
+Adjacency matrix:
+      A   B   C   D   E   F   G   H   I   J   K   L
+  A   0   -   -   4   -   -   -   -   -   -   -   -
+  B   -   0   2   8   -   -   -   -   -   -   -   -
+  C   -   2   0   -   5   -   -   -   -  10   -   -
+  D   4   8   -   0   -   6   3   9   -   -   6   -
+  E   -   -   5   -   0   -   -   4   9   2   -   -
+  F   -   -   -   6   -   0   1   -   -   -   7   -
+  G   -   -   -   3   -   1   0   -   -   -   4   -
+  H   -   -   -   9   4   -   -   0   3   -   6   -
+  I   -   -   -   -   9   -   -   3   0   7   -   -
+  J   -   -  10   -   2   -   -   -   7   0   -   1
+  K   -   -   -   6   -   7   4   6   -   -   0   -
+  L   -   -   -   -   -   -   -   -   -   1   -   0
+('-' means no direct edge)
+
+========================================================================
+DIJKSTRA from A - Figure 1 (step by step)
+========================================================================
+Idea: keep the best known distance to every vertex; repeatedly settle the
+closest unsettled vertex and try to improve its neighbours (relaxation).
+Step 1: pick A (distance 0, smallest unsettled)
+    UPDATE D: 0 + w = 4 vs current ∞
+    distances: A=0, B=∞, C=∞, D=4, E=∞, F=∞, G=∞, H=∞, I=∞, J=∞, K=∞, L=∞
+Step 2: pick D (distance 4, smallest unsettled)
+    UPDATE B: 4 + w = 12 vs current ∞
+    UPDATE F: 4 + w = 10 vs current ∞
+    UPDATE G: 4 + w = 7 vs current ∞
+    UPDATE H: 4 + w = 13 vs current ∞
+    UPDATE K: 4 + w = 10 vs current ∞
+    distances: A=0, B=12, C=∞, D=4, E=∞, F=10, G=7, H=13, I=∞, J=∞, K=10, L=∞
+Step 3: pick G (distance 7, smallest unsettled)
+    UPDATE F: 7 + w = 8 vs current 10
+    keep   K: 7 + w = 11 vs current 10
+    distances: A=0, B=12, C=∞, D=4, E=∞, F=8, G=7, H=13, I=∞, J=∞, K=10, L=∞
+Step 4: pick F (distance 8, smallest unsettled)
+    keep   K: 8 + w = 15 vs current 10
+    distances: A=0, B=12, C=∞, D=4, E=∞, F=8, G=7, H=13, I=∞, J=∞, K=10, L=∞
+Step 5: pick K (distance 10, smallest unsettled)
+    keep   H: 10 + w = 16 vs current 13
+    distances: A=0, B=12, C=∞, D=4, E=∞, F=8, G=7, H=13, I=∞, J=∞, K=10, L=∞
+Step 6: pick B (distance 12, smallest unsettled)
+    UPDATE C: 12 + w = 14 vs current ∞
+    distances: A=0, B=12, C=14, D=4, E=∞, F=8, G=7, H=13, I=∞, J=∞, K=10, L=∞
+Step 7: pick H (distance 13, smallest unsettled)
+    UPDATE E: 13 + w = 17 vs current ∞
+    UPDATE I: 13 + w = 16 vs current ∞
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=∞, K=10, L=∞
+Step 8: pick C (distance 14, smallest unsettled)
+    keep   E: 14 + w = 19 vs current 17
+    UPDATE J: 14 + w = 24 vs current ∞
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=24, K=10, L=∞
+Step 9: pick I (distance 16, smallest unsettled)
+    keep   E: 16 + w = 25 vs current 17
+    UPDATE J: 16 + w = 23 vs current 24
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=23, K=10, L=∞
+Step 10: pick E (distance 17, smallest unsettled)
+    UPDATE J: 17 + w = 19 vs current 23
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=19, K=10, L=∞
+Step 11: pick J (distance 19, smallest unsettled)
+    UPDATE L: 19 + w = 20 vs current ∞
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=19, K=10, L=20
+Step 12: pick L (distance 20, smallest unsettled)
+    no unsettled neighbours to update
+    distances: A=0, B=12, C=14, D=4, E=17, F=8, G=7, H=13, I=16, J=19, K=10, L=20
+
+Shortest distance and path from A to every vertex:
+   To   Distance   Path
+   A           0   A
+   B          12   A -> D -> B
+   C          14   A -> D -> B -> C
+   D           4   A -> D
+   E          17   A -> D -> H -> E
+   F           8   A -> D -> G -> F
+   G           7   A -> D -> G
+   H          13   A -> D -> H
+   I          16   A -> D -> H -> I
+   J          19   A -> D -> H -> E -> J
+   K          10   A -> D -> K
+   L          20   A -> D -> H -> E -> J -> L
+
+Required result - lowest cost path from A to L:
+   Path : A -> D -> H -> E -> J -> L
+   Cost : 4 + 9 + 4 + 2 + 1 = 20
+   Check: path_cost(path) = 20
+
+========================================================================
+PRIM - MINIMUM SPANNING TREE - Figure 1 (start A)
+========================================================================
+Idea: grow one tree from A; always add the cheapest edge that joins a new vertex.
+Step 1: add edge A-D (weight 4) | running total = 4 | tree = {A, D}
+Step 2: add edge D-G (weight 3) | running total = 7 | tree = {A, D, G}
+Step 3: add edge G-F (weight 1) | running total = 8 | tree = {A, D, F, G}
+Step 4: add edge G-K (weight 4) | running total = 12 | tree = {A, D, F, G, K}
+Step 5: add edge K-H (weight 6) | running total = 18 | tree = {A, D, F, G, H, K}
+Step 6: add edge H-I (weight 3) | running total = 21 | tree = {A, D, F, G, H, I, K}
+Step 7: add edge H-E (weight 4) | running total = 25 | tree = {A, D, E, F, G, H, I, K}
+Step 8: add edge E-J (weight 2) | running total = 27 | tree = {A, D, E, F, G, H, I, J, K}
+Step 9: add edge J-L (weight 1) | running total = 28 | tree = {A, D, E, F, G, H, I, J, K, L}
+Step 10: add edge E-C (weight 5) | running total = 33 | tree = {A, C, D, E, F, G, H, I, J, K, L}
+Step 11: add edge C-B (weight 2) | running total = 35 | tree = {A, B, C, D, E, F, G, H, I, J, K, L}
+
+MST edges (11): A-D(4), D-G(3), G-F(1), G-K(4), K-H(6), H-I(3), H-E(4), E-J(2), J-L(1), E-C(5), C-B(2)
+Total MST weight: 35   Spans all vertices: YES
+
+Dijkstra vs Prim: Dijkstra finds the cheapest route FROM ONE VERTEX to the others;
+Prim finds the cheapest set of edges that CONNECTS ALL vertices. Different questions,
+so the answers differ (shortest-path tree total = 43, MST total = 35).

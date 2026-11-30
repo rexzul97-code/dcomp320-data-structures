@@ -1,0 +1,51 @@
+========================================================================
+PROBLEM 3 - HUFFMAN CODING
+========================================================================
+Frequency table given in the assignment:
+   Symbol  Frequency
+     a             2
+     b             4
+     c             8
+     d            16
+     e            16
+   total          46
+
+Tie-breaking rule: equal frequencies leave the queue in creation order
+(symbols alphabetically first, merged nodes later). The first node removed
+becomes the LEFT child (bit 0), the second the RIGHT child (bit 1).
+
+Step-by-step merging:
+Step 1: queue = [a(2), b(4), c(8), d(16), e(16)]
+         take a(2) (bit 0) and b(4) (bit 1) -> N1(6)
+Step 2: queue = [N1(6), c(8), d(16), e(16)]
+         take N1(6) (bit 0) and c(8) (bit 1) -> N2(14)
+Step 3: queue = [N2(14), d(16), e(16)]
+         take N2(14) (bit 0) and d(16) (bit 1) -> N3(30)
+         tie-break: d(16) was chosen before e(16) because it was created earlier
+Step 4: queue = [e(16), N3(30)]
+         take e(16) (bit 0) and N3(30) (bit 1) -> N4(46)
+
+Final Huffman codes:
+   Symbol  Freq  Code   Bits  Freq x Bits
+     e       16  0         1          16
+     d       16  11        2          32
+     c        8  101       3          24
+     a        2  1000      4           8
+     b        4  1001      4          16
+
+Prefix-free (no code starts another code): YES
+
+A) Length of the encoded FILE described by the frequencies
+   (a file of 46 symbols with exactly these counts)
+   2x4 + 4x4 + 8x3 + 16x2 + 16x1 = 96 bits
+   Average code length = 96/46 = 2.087 bits per symbol
+   Fixed-length (3 bits/symbol): 46 x 3 = 138 bits
+   Saving: 42 bits (30.4%)
+
+B) Encoding of one sample string: 'abcde'
+   Encoded bits : 10001001101110
+   Encoded length: 14 bits   (fixed-length would need 15 bits)
+   Decoded back  : 'abcde'
+
+Note: A) describes the frequency table; B) is one concrete string. They are
+different numbers unless the string has exactly the given symbol counts.

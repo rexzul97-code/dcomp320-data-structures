@@ -1,0 +1,51 @@
+:root{--black:#0b0b0c;--navy:#0a2342;--navy2:#2c4a7c;--navy-soft:#9db0cf;--navy-pale:#dce4f0;
+--off:#f5f2eb;--white:#fff;--line:#d8d3c8;--grey:#6b7280;--radius:14px}
+*{box-sizing:border-box}
+input[type=range]{accent-color:var(--navy)}
+html,body{margin:0;height:100%}
+body{font-family:Inter,"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--off);color:var(--black);font-size:15px;line-height:1.5}
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.sidebar{background:var(--black);color:var(--white);display:flex;flex-direction:column;padding:22px 18px;position:sticky;top:0;height:100vh}
+.brand img{width:100%;max-width:236px;display:block;margin:-34px auto -18px}
+.course{font-weight:700;letter-spacing:.06em;font-size:13px;padding:14px 8px 18px;border-top:1px solid #222;color:var(--white)}
+.course span{font-weight:400;letter-spacing:0;color:var(--navy-soft);font-size:12.5px}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#d9dde5;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+nav button i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#17181a;color:var(--navy-soft);font-weight:700;font-size:12px}
+nav button:hover{background:#15171b;color:var(--white)}
+nav button.active{background:var(--navy);color:var(--white)}
+nav button.active i{background:var(--white);color:var(--navy)}
+nav button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+.side-foot{margin-top:auto;font-size:11.5px;color:#8a93a3;line-height:1.6;padding:12px 8px 0;border-top:1px solid #222}
+main{padding:34px 44px 60px;max-width:1240px;width:100%}
+.eyebrow{margin:0;color:var(--navy2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+h1{margin:4px 0 6px;font-size:32px;letter-spacing:-.02em;color:var(--black)}
+.sub{margin:0 0 22px;color:var(--grey);max-width:760px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 0 rgba(10,35,66,.04)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card h2{margin:0;font-size:15px;letter-spacing:.02em}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.controls label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy)}
+.controls input,.controls select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--off);min-width:220px}
+.controls .hint{font-size:13px;color:var(--grey);margin:0}
+button{font:inherit;cursor:pointer}
+button.primary,.controls button{background:var(--navy);color:var(--white);border:0;border-radius:10px;padding:11px 20px;font-weight:600;transition:.15s}
+button.primary:hover,.controls button:hover{background:var(--black)}
+.message{background:var(--black);color:var(--white);border-left:5px solid var(--navy-soft);padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:14px}
+.hidden{display:none!important}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:-6px 0 16px}
+.tab{background:none;border:0;padding:10px 16px;font-weight:600;color:var(--grey);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--navy);border-color:var(--navy)}
+.output{margin:0;background:var(--navy);color:#eef1f6;border-radius:12px;padding:20px;overflow:auto;max-height:640px;font:12.5px/1.55 "JetBrains Mono","Cascadia Mono",Consolas,monospace;white-space:pre}
+.gallery{display:grid;gap:22px}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--off)}
+.shot h3{margin:0;padding:10px 14px;font-size:13px;background:var(--black);color:var(--white);font-weight:600}
+.shot img{display:block;width:100%;height:auto}
+#hanoi-canvas{width:100%;height:auto;background:var(--off);border-radius:12px;border:1px solid var(--line)}
+.player-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.player-bar button{background:var(--off);border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--navy);font-weight:600}
+.player-bar button.primary{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.player-bar label{margin-left:auto;font-size:13px;color:var(--grey);display:flex;gap:8px;align-items:center}
+#player-status{font-size:13px;color:var(--navy);font-weight:600}
+@media (max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto}
+nav{flex-direction:row;flex-wrap:wrap}.side-foot{display:none}main{padding:22px 16px}}

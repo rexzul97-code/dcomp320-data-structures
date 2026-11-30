@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCOMP320 | Data Structures and Algorithm</title>
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><img src="/assets/logo.png" alt="Limkokwing University of Creative Technology logo"></div>
+    <div class="course">DCOMP320<br><span>Data Structures and Algorithm</span></div>
+    <nav id="nav" aria-label="Problems">
+      <button data-view="hanoi" class="active"><i>1</i> Tower of Hanoi</button>
+      <button data-view="tree"><i>2</i> Binary Tree Traversals</button>
+      <button data-view="huffman"><i>3</i> Huffman Coding</button>
+      <button data-view="graph1"><i>4</i> Graph - Figure 1</button>
+      <button data-view="graph2"><i>5</i> Graph - Figure 2</button>
+    </nav>
+    <div class="side-foot">Final Project &middot; Group Project<br>Sept 2026 &ndash; Feb 2027</div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <p class="eyebrow" id="eyebrow">Problem 1</p>
+      <h1 id="title">Tower of Hanoi</h1>
+      <p class="sub" id="sub"></p>
+    </header>
+
+    <section class="card controls" id="controls"></section>
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <section class="card hidden" id="player">
+      <div class="card-head"><h2>Interactive animation</h2><span id="player-status"></span></div>
+      <canvas id="hanoi-canvas" width="900" height="300" aria-label="Tower of Hanoi animation"></canvas>
+      <div class="player-bar">
+        <button id="p-first">&#9198; Start</button>
+        <button id="p-prev">&#9664; Prev</button>
+        <button id="p-play" class="primary">&#9654; Play</button>
+        <button id="p-next">Next &#9654;</button>
+        <button id="p-last">End &#9197;</button>
+        <label>Speed <input type="range" id="p-speed" min="1" max="10" value="5"></label>
+      </div>
+    </section>
+
+    <section class="card" id="results">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" role="tab">Results</button>
+        <button class="tab" data-tab="diagrams" role="tab">Diagrams</button>
+      </div>
+      <pre id="output" class="output">Loading...</pre>
+      <div id="gallery" class="gallery hidden"></div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

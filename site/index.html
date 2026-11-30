@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCOMP320 Studio | Data Structures and Algorithm</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" class="boot">
+  <img src="assets/logo_wide.png" alt="Limkokwing University of Creative Technology logo">
+  <div class="bar"><i id="bar"></i></div>
+  <p id="boot-msg">Starting the Python engine...</p>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/logo_wide.png" alt="Limkokwing University of Creative Technology logo"></div>
+    <div class="course">DCOMP320 STUDIO<br><span>Data Structures and Algorithm</span></div>
+    <nav id="nav" aria-label="Sections">
+      <button data-view="home" class="active"><i>&#8962;</i> Home</button>
+      <button data-view="hanoi"><i>1</i> Tower of Hanoi</button>
+      <button data-view="tree"><i>2</i> Binary Tree</button>
+      <button data-view="huffman"><i>3</i> Huffman Coding</button>
+      <button data-view="graph1"><i>4</i> Graph - Figure 1</button>
+      <button data-view="graph2"><i>5</i> Graph - Figure 2</button>
+    </nav>
+    <div class="side-foot"><span class="pill"><b></b> Python engine ready</span><br><br>Final Project &middot; Group Project<br>Sept 2026 &ndash; Feb 2027</div>
+  </aside>
+  <main id="view"></main>
+</div>
+<script src="pyodide/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
