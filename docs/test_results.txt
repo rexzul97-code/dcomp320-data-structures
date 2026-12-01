@@ -91,6 +91,6 @@ test_single_node (tests.test_tree.TestSmallAndEmptyTrees.test_single_node) ... o
 test_unbalanced_tree (tests.test_tree.TestSmallAndEmptyTrees.test_unbalanced_tree) ... ok
 
 ----------------------------------------------------------------------
-Ran 90 tests in 2.091s
+Ran 90 tests in 1.976s
 
 OK

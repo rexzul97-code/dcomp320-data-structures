@@ -342,6 +342,8 @@ In addition to the terminal menu and the local dashboard, the project includes D
 
 Because everything runs inside the visitor's browser, the folder is a static website. It was published on Netlify at https://soft-brigadeiros-6d8bfc.netlify.app/ (the publish directory is site, as set in netlify.toml). It can also be run locally with python site/serve.py, with IntelliJ IDEA's built-in web server, or with any static file server. The script build_site.py copies the current algorithms into site/py and site/check_site.py confirms that the copies match the originals and that the bridge returns the expected results (7 moves, Huffman 96 bits, A to L cost 20, MST weights 35 and 42). To keep the module independent of matplotlib, reporting.py imports the visualisation modules only inside the functions that draw diagrams, so the text reports (and the Studio) work without any installed package.
 
+> **[Screenshot 1 - to be captured by the group]** DCOMP320 Studio home screen (save as `22_studio_home.png`)
+
 - Input errors are returned as {ok: false, error: message} and shown in a message box, exactly as the menu shows them.
 - Pyodide is bundled in site/pyodide, so the page does not depend on an outside content delivery network.
 - The Studio must be opened through http (a server), not by double-clicking index.html, because browsers block loading the Python engine from file addresses.
@@ -384,9 +386,9 @@ For three disks the recursive solution makes 7 moves, which equals 2^3 - 1 = 7. 
 
 *Figure 7: Tower of Hanoi: arrangement after every move (three disks)*
 
-> **[Screenshot 1 - to be captured by the group]** Tower of Hanoi input and output (save as `03_hanoi_input.png / 04_hanoi_output.png`)
+> **[Screenshot 2 - to be captured by the group]** Tower of Hanoi input and output (save as `03_hanoi_input.png / 04_hanoi_output.png`)
 
-> **[Screenshot 2 - to be captured by the group]** Tower of Hanoi visualization (save as `05_hanoi_visualization.png`)
+> **[Screenshot 3 - to be captured by the group]** Tower of Hanoi visualization (save as `05_hanoi_visualization.png`)
 
 
 ### 4.2 Binary Tree Traversal Results
@@ -416,9 +418,9 @@ Each traversal visits all 31 nodes exactly once. The iterative versions that use
 
 *Figure 11: Level-order traversal*
 
-> **[Screenshot 3 - to be captured by the group]** binary tree diagram (save as `06_tree_diagram.png`)
+> **[Screenshot 4 - to be captured by the group]** binary tree diagram (save as `06_tree_diagram.png`)
 
-> **[Screenshot 4 - to be captured by the group]** traversal outputs (pre-order, in-order, post-order, level-order) (save as `07_preorder.png ... 10_levelorder.png`)
+> **[Screenshot 5 - to be captured by the group]** traversal outputs (pre-order, in-order, post-order, level-order) (save as `07_preorder.png ... 10_levelorder.png`)
 
 
 ### 4.3 Huffman Coding Results
@@ -450,7 +452,7 @@ This is different from the length of one concrete string. For the sample string 
 
 Tie-breaking does not change the total: if d and e swapped roles in step 3, d would get the 1-bit code and e the 2-bit code, but 16 x 1 + 16 x 2 is the same total, so the weighted length is still 96 bits.
 
-> **[Screenshot 5 - to be captured by the group]** Huffman tree, codes and encoding output (save as `11_huffman_tree.png / 12_huffman_codes.png / 13_huffman_encoding.png`)
+> **[Screenshot 6 - to be captured by the group]** Huffman tree, codes and encoding output (save as `11_huffman_tree.png / 12_huffman_codes.png / 13_huffman_encoding.png`)
 
 
 ### 4.4 Graph Figure 1 Results
@@ -557,7 +559,7 @@ Prim's algorithm from vertex A (minimum spanning tree). Total weight = 35 with 1
 
 Dijkstra and Prim answer different questions. The shortest-path tree from A has total weight 43, whereas the minimum spanning tree has total weight 35.
 
-> **[Screenshot 6 - to be captured by the group]** Figure 1 graph, Dijkstra output, shortest path and Prim MST (save as `14_fig1_graph.png, 15_fig1_dijkstra.png, 16_fig1_shortest_path.png, 17_fig1_prim_mst.png`)
+> **[Screenshot 7 - to be captured by the group]** Figure 1 graph, Dijkstra output, shortest path and Prim MST (save as `14_fig1_graph.png, 15_fig1_dijkstra.png, 16_fig1_shortest_path.png, 17_fig1_prim_mst.png`)
 
 
 ### 4.5 Graph Figure 2 Results
@@ -650,7 +652,7 @@ Prim's algorithm from vertex A (minimum spanning tree). Total weight = 42 with 9
 
 Dijkstra and Prim answer different questions. The shortest-path tree from A has total weight 50, whereas the minimum spanning tree has total weight 42.
 
-> **[Screenshot 7 - to be captured by the group]** Figure 2 graph, Dijkstra output and Prim MST (save as `18_fig2_graph.png, 19_fig2_dijkstra.png, 20_fig2_prim_mst.png`)
+> **[Screenshot 8 - to be captured by the group]** Figure 2 graph, Dijkstra output and Prim MST (save as `18_fig2_graph.png, 19_fig2_dijkstra.png, 20_fig2_prim_mst.png`)
 
 
 ### 4.5 Dijkstra Results (summary)
@@ -674,21 +676,21 @@ Dijkstra and Prim answer different questions. The shortest-path tree from A has 
 The project has automated tests written with Python's unittest module. They cover the Stack, the Tower of Hanoi (1, 2 and 3 disks with exact move sequences, move counts for n = 1 to 10, legality, invalid input), the binary tree (structure of the assignment tree, all four traversals, iterative equivalence, empty, single-node and unbalanced trees), Huffman coding (tree construction, codes, prefix-free property, weighted length 96, encoding and decoding, invalid symbols, edge cases), the graphs (adjacency list and matrix, distances checked against hand calculations and against Bellman-Ford, shortest path A to L, Prim totals checked against hand calculations and Kruskal, invalid and unreachable vertices, directed graphs), the menu application and the web dashboard. The tests were executed when this report was generated; the result was:
 
 ```text
-Ran 90 tests in 2.091s - OK
+Ran 90 tests in 1.976s - OK
 ```
 
 Run the tests yourself with: python -m unittest discover -s tests -t . -v. The complete output of that run is in the file docs/test_results.txt.
 
 Bugs found and corrected during testing: (1) one test expectation for an unbalanced tree was wrong (the in-order sequence of a tree whose root has only a left child that has only a right child is 2, 3, 1); the test was corrected, the code was already right. (2) Choosing 'back' inside a menu option still asked the user to press Enter, which was corrected. (3) The web API treated an empty disk count as the default of three disks instead of reporting an error; it now returns an error. (4) A Huffman sample string with unknown symbols was reported inside the report instead of being rejected; the menu now asks again.
 
-> **[Screenshot 8 - to be captured by the group]** automated test results (save as `21_test_results.png`)
+> **[Screenshot 9 - to be captured by the group]** automated test results (save as `21_test_results.png`)
 
 
 ### 4.8 Screenshots
 
-Screenshots of the running program must be captured by the group on their own computers and inserted in the placeholders in this chapter. The checklist and file names are in screenshots/README.md. The placeholders are intentionally left empty so that no screenshot in the report is anything other than a genuine capture.
+Screenshots of the DCOMP320 Studio screens that appear in this report (Hanoi animation, binary tree, Huffman tree and the two graphs) were captured automatically from the running Studio in headless Chrome and are stored in the screenshots folder. Screenshots of the terminal menu and of the test run must be captured by the group on their own computers: save each capture in the screenshots folder under the file name shown in its placeholder, run python docs/build_report.py again, and the report will insert it. The checklist and file names are in screenshots/README.md. Placeholders are intentionally left empty so that no screenshot in the report is anything other than a genuine capture.
 
-> **[Screenshot 9 - to be captured by the group]** main menu (save as `01_main_menu.png`)
+> **[Screenshot 10 - to be captured by the group]** main menu (save as `01_main_menu.png`)
 
 
 ### 4.9 Analysis of Algorithm Efficiency
@@ -733,7 +735,7 @@ All four problems were implemented in Python and verified. The Tower of Hanoi ne
 ### 5.3 Achievements
 
 - A complete, modular Python project with menu application, web dashboard, a Netlify-hosted browser interface (DCOMP320 Studio) and diagrams.
-- Automated test suite (Ran 90 tests in 2.091s - OK).
+- Automated test suite (Ran 90 tests in 1.976s - OK).
 - Reusable graph class used for both figures, with a documented adjacency list, adjacency matrix, Dijkstra and Prim.
 - Documentation, GitHub preparation and viva preparation material.
 
@@ -4052,7 +4054,7 @@ test_single_node (tests.test_tree.TestSmallAndEmptyTrees.test_single_node) ... o
 test_unbalanced_tree (tests.test_tree.TestSmallAndEmptyTrees.test_unbalanced_tree) ... ok
 
 ----------------------------------------------------------------------
-Ran 90 tests in 2.091s
+Ran 90 tests in 1.976s
 
 OK
 ```

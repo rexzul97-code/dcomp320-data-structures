@@ -11,6 +11,7 @@ Format required by the assignment: Tahoma, size 10, line spacing 1.15, justified
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT                    # noqa: E402
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK           # noqa: E402
 from docx.oxml import OxmlElement                                 # noqa: E402
 from docx.oxml.ns import qn                                       # noqa: E402
-from docx.shared import Cm, Pt, RGBColor                          # noqa: E402
+from docx.shared import Cm, Inches, Pt, RGBColor                          # noqa: E402
 from PIL import Image                                             # noqa: E402
 
 import report_content                                             # noqa: E402
@@ -36,6 +37,9 @@ DIAGRAMS = os.path.join(ROOT, "diagrams")
 
 
 # ------------------------------------------------------------ docx helpers
+SHOT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "screenshots")
+
+
 def set_font(style, name=FONT, size=None, bold=None, color=None):
     style.font.name = name
     rpr = style.element.get_or_add_rPr()
@@ -300,21 +304,29 @@ def render_docx(blocks, path):
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         elif kind == "shot":
             shot_no += 1
-            table = doc.add_table(rows=1, cols=1)
-            table.style = "Table Grid"
-            table.alignment = WD_TABLE_ALIGNMENT.CENTER
-            cell = table.rows[0].cells[0]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for _ in range(4):
-                p.add_run().add_break()
-            r = p.add_run(f"[Insert your screenshot here]\nSave the capture as: {block[2]}")
-            r.italic = True
-            r.font.color.rgb = RGBColor(0x6B, 0x72, 0x80)
-            for _ in range(4):
-                p.add_run().add_break()
-            cap = doc.add_paragraph(f"Screenshot {shot_no}: {block[1].replace('Screenshot: ', '')}", style="Caption")
+            names = [t.strip() for t in re.split(r"[/,]| \.\.\. ", block[2]) if t.strip().endswith(".png")]
+            have = [n for n in names if os.path.exists(os.path.join(SHOT_DIR, n))]
+            missing = [n for n in names if n not in have]
+            for n in have:                                   # genuine captures found in screenshots/
+                pic = doc.add_paragraph()
+                pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                pic.add_run().add_picture(os.path.join(SHOT_DIR, n), width=Inches(5.9))
+            if missing or not names:
+                table = doc.add_table(rows=1, cols=1)
+                table.style = "Table Grid"
+                table.alignment = WD_TABLE_ALIGNMENT.CENTER
+                cell = table.rows[0].cells[0]
+                cell.text = ""
+                p = cell.paragraphs[0]
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                for _ in range(3):
+                    p.add_run().add_break()
+                r = p.add_run("[Insert your screenshot here]\nSave the capture as: " + (", ".join(missing) if missing else block[2]))
+                r.italic = True
+                r.font.color.rgb = RGBColor(0x6B, 0x72, 0x80)
+                for _ in range(3):
+                    p.add_run().add_break()
+            cap = doc.add_paragraph(f"Screenshot {shot_no}: {block[1].replace('Screenshot: ', '')}" + (" (captured from the running DCOMP320 Studio)" if have else ""), style="Caption")
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         elif kind == "pagebreak":
             doc.add_page_break()

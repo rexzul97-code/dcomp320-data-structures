@@ -34,3 +34,13 @@ For long outputs take two screenshots (top and bottom) and name them `..._a.png`
 Tips: use the menu option "Save diagrams as PNG" to create the diagram files; the same pictures are shown in the web
 dashboard on the "Diagrams" tab. Do not edit or retouch screenshots. Check that your name or computer details you do not
 want to share are not visible.
+
+
+## Already captured (real captures of the running Studio, taken automatically)
+
+`05_hanoi_visualization.png`, `06_tree_diagram.png`, `11_huffman_tree.png`, `14_fig1_graph.png`,
+`18_fig2_graph.png`, `22_studio_home.png`. The report inserts them automatically.
+
+Everything else in the checklist (terminal menu, outputs, test run) still has to be captured by the group.
+Save each capture here with the exact file name from the list, then run `python docs/build_report.py`
+and it will appear in the report in place of its placeholder.
