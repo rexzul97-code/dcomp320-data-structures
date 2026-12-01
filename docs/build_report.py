@@ -37,6 +37,7 @@ DIAGRAMS = os.path.join(ROOT, "diagrams")
 
 
 # ------------------------------------------------------------ docx helpers
+STUDIO = {"05_hanoi_visualization.png", "06_tree_diagram.png", "11_huffman_tree.png", "14_fig1_graph.png", "18_fig2_graph.png", "22_studio_home.png"}
 SHOT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "screenshots")
 
 
@@ -326,7 +327,7 @@ def render_docx(blocks, path):
                 r.font.color.rgb = RGBColor(0x6B, 0x72, 0x80)
                 for _ in range(3):
                     p.add_run().add_break()
-            cap = doc.add_paragraph(f"Screenshot {shot_no}: {block[1].replace('Screenshot: ', '')}" + (" (captured from the running DCOMP320 Studio)" if have else ""), style="Caption")
+            cap = doc.add_paragraph(f"Screenshot {shot_no}: {block[1].replace('Screenshot: ', '')}" + (" (" + ("captured from the running DCOMP320 Studio" if all(n in STUDIO for n in have) else "captured from the running program") + ")" if have else ""), style="Caption")
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         elif kind == "pagebreak":
             doc.add_page_break()

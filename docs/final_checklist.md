@@ -10,7 +10,7 @@ Legend: **Done** = implemented and verified by the automated tests or by generat
 | P3 Huffman a=2 b=4 c=8 d=16 e=16: algorithm, codes, encoded length, step-by-step | Done | `algorithms/huffman_coding.py`, report 4.3 |
 | P4 Dijkstra and Prim on both figures; Dijkstra in Python; lowest cost A to L; total cost; adjacency matrix; step-by-step | Done | `algorithms/graph_algorithms.py`, report 4.4-4.6 |
 | Soft copy: code and report in a zip via GitHub, lecturer as collaborator | **You** | `docs/github_guide.md` |
-| Hard copy: introduction, problem solutions with diagrams and screenshots, conclusion, appendices with code and explanations | Done except screenshots | `docs/DCOMP320_Project_Report.docx` |
+| Hard copy: introduction, problem solutions with diagrams and screenshots, conclusion | Done (screenshots included; appendices removed on request, code is in the project folder and on GitHub) | `docs/DCOMP320_Project_Report.docx` |
 | Format: Tahoma, size 10, line spacing 1.15, justified | Done (body text; headings larger, code monospaced) | report |
 | Individual presentation (25 marks) | **You** practise | `docs/presentation_questions.md` |
 | Documentation and GitHub (5 marks) | README done; pushing is **You** | `README.md` |

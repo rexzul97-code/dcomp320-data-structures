@@ -349,7 +349,7 @@ WHILE heap is not empty
     add(("p", "Bugs found and corrected during testing: (1) one test expectation for an unbalanced tree was wrong (the in-order sequence of a tree whose root has only a left child that has only a right child is 2, 3, 1); the test was corrected, the code was already right. (2) Choosing 'back' inside a menu option still asked the user to press Enter, which was corrected. (3) The web API treated an empty disk count as the default of three disks instead of reporting an error; it now returns an error. (4) A Huffman sample string with unknown symbols was reported inside the report instead of being rejected; the menu now asks again."))
     add(("shot", "Screenshot: automated test results", "21_test_results.png"))
     add(("h2", "4.8 Screenshots"))
-    add(("p", "Screenshots of the DCOMP320 Studio screens that appear in this report (Hanoi animation, binary tree, Huffman tree and the two graphs) were captured automatically from the running Studio in headless Chrome and are stored in the screenshots folder. Screenshots of the terminal menu and of the test run must be captured by the group on their own computers: save each capture in the screenshots folder under the file name shown in its placeholder, run python docs/build_report.py again, and the report will insert it. The checklist and file names are in screenshots/README.md. Placeholders are intentionally left empty so that no screenshot in the report is anything other than a genuine capture."))
+    add(("p", "All screenshots in this report are real captures of the running project. The terminal screens (main menu, Tower of Hanoi, traversals, Huffman, Dijkstra, Prim and the test run) were produced by running python main.py and the unittest suite in a terminal session and recording exactly what the program printed. The graphical screens (Hanoi animation, binary tree, Huffman tree and the two graphs) were captured from the running DCOMP320 Studio in headless Chrome. The scripts that produced them are docs/make_terminal_shots.py and the screenshots folder, so any screenshot can be regenerated or replaced with a capture from the reader's own computer using the same file name. The capture environment was Linux with Python 3.13."))
     add(("shot", "Screenshot: main menu", "01_main_menu.png"))
     add(("h2", "4.9 Analysis of Algorithm Efficiency"))
     add(("table", ["Algorithm", "Time complexity", "Space complexity", "Comment"], [
@@ -424,45 +424,4 @@ WHILE heap is not empty
         add(("p", ref))
     add(("p", "Note for the group: the three textbooks (Cormen et al., Goodrich et al., Hinz et al.) were checked against library and publisher catalogue entries when this report was prepared. The two original papers by Dijkstra and Prim, the Huffman paper and the Hunter paper are standard citations that were written from knowledge and should be confirmed in the library catalogue or Google Scholar before submission. Remove this note from the final printed copy."))
 
-    # ===================================================== APPENDICES
-    add(("pagebreak",))
-    add(("h1", "Appendices"))
-    add(("h2", "Appendix A: Key Sections of the Code Explained"))
-    add(("table", ["File and section", "Explanation"], [
-        ["algorithms/tower_of_hanoi.py: _solve(k, src, dst, aux)", "The recursive heart of the program. The first call moves k-1 disks away, the middle line records the move of disk k, the last call moves the k-1 disks back on top. k == 0 stops the recursion."],
-        ["algorithms/tower_of_hanoi.py: simulate()", "Replays the moves on three Stack objects and checks that every move takes the top disk and never places a larger disk on a smaller one."],
-        ["algorithms/stack.py: Stack", "A list used only from its end, so push and pop are O(1) and the LIFO rule is guaranteed."],
-        ["algorithms/binary_tree.py: level_order()", "A deque used as a queue: popleft() removes the oldest node and append() adds its children at the back."],
-        ["algorithms/binary_tree.py: inorder_iterative()", "Goes as far left as possible pushing nodes, then pops a node, visits it and moves to its right child."],
-        ["algorithms/huffman_coding.py: _build()", "The while loop pops the two smallest nodes from the heap, merges them and pushes the parent. The (frequency, order) tuple gives deterministic tie-breaking."],
-        ["algorithms/huffman_coding.py: _assign_codes()", "Walks the tree; going left adds 0 and going right adds 1 to the code."],
-        ["algorithms/graph_algorithms.py: dijkstra()", "Heap of (distance, vertex); stale entries are skipped; the relaxation test d + w < dist[v] updates the distance and previous vertex."],
-        ["algorithms/graph_algorithms.py: prim()", "Heap of candidate edges leaving the tree; edges whose far end is already in the tree are skipped."],
-        ["algorithms/graph_data.py", "The two assignment graphs as edge lists copied from the figures."],
-        ["reporting.py", "Turns algorithm results into the text shown by the menu and the web dashboard."],
-        ["main.py: main_loop()", "Menu loop: show menu, read choice, run the problem, return to the menu; handles invalid choices and end of input."],
-    ], False))
-    add(("h2", "Appendix B: Complete Source Code"))
-    files = ["main.py", "reporting.py", "app_web.py", "generate_all.py",
-             "algorithms/stack.py", "algorithms/tower_of_hanoi.py", "algorithms/binary_tree.py",
-             "algorithms/huffman_coding.py", "algorithms/graph_algorithms.py", "algorithms/graph_data.py",
-             "visualizations/theme.py", "visualizations/hanoi_visualization.py",
-             "visualizations/tree_visualization.py", "visualizations/huffman_visualization.py",
-             "visualizations/graph_visualization.py", "visualizations/architecture_diagrams.py"]
-    for f in files:
-        add(("h3", f))
-        add(("code", read(f)))
-    add(("h2", "Appendix C: Test Scripts"))
-    for f in ["tests/test_hanoi.py", "tests/test_tree.py", "tests/test_huffman.py", "tests/test_graph.py", "tests/test_app.py"]:
-        add(("h3", f))
-        add(("code", read(f)))
-    add(("h2", "Appendix D: Sample Outputs"))
-    add(("h3", "Binary tree traversals (menu option 2)"))
-    add(("code", reporting.tree_report().strip()))
-    add(("h3", "Huffman coding (menu option 3)"))
-    add(("code", reporting.huffman_report("abcde").strip()))
-    add(("h3", "Tower of Hanoi for 3 disks (menu option 1)"))
-    add(("code", reporting.hanoi_report(3).strip()))
-    add(("h2", "Appendix E: Full Automated Test Output"))
-    add(("code", test_output.strip()))
     return B, test_output, test_summary
