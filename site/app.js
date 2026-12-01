@@ -107,6 +107,10 @@ function hanoi() {
   $("#run").addEventListener("click", run); $("#n").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
   run();
 }
+function rrect(ctx, x, y, w, h, r) {   // works in every browser (ctx.roundRect is missing in older ones)
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
 function mix(a, b, t) { const p = (h, i) => parseInt(h.slice(i, i + 2), 16); return "#" + [1, 3, 5].map((i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * t).toString(16).padStart(2, "0")).join(""); }
 function player(data) {
   let step = 0; const total = data.moves.length;
@@ -121,7 +125,7 @@ function player(data) {
       peg.forEach((d, lvl) => {
         const w = (seg - 40) * (0.28 + 0.72 * d / n), y = base - (lvl + 1) * dh;
         ctx.fillStyle = mix(C.soft, C.navy, n === 1 ? 1 : (d - 1) / (n - 1)); ctx.strokeStyle = d === moved ? C.black : C.navy; ctx.lineWidth = d === moved ? 3 : 1;
-        ctx.beginPath(); ctx.roundRect(cx - w / 2, y + 2, w, dh - 4, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); rrect(ctx, cx - w / 2, y + 2, w, dh - 4, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = d > n / 2 ? "#fff" : C.black; ctx.font = "700 12px sans-serif"; ctx.fillText(String(d), cx, y + dh / 2 + 5);
       });
     });
@@ -136,6 +140,7 @@ function player(data) {
   $("#pp").onclick = () => { if (timer) { stop(); return; } if (step >= total) go(0); $("#pp").innerHTML = "&#10074;&#10074; Pause"; start(); };
   $("#sp").oninput = () => { if (timer) start(); };
   draw();
+  $("#pp").click();                       // start playing straight away; press Pause to stop
 }
 
 /* ----------------------------------------------------------------- tree */
@@ -163,6 +168,7 @@ function tree() {
   $("#tplay").onclick = () => { if (timer) { stop(); return; } idx = 0; draw(); $("#tplay").innerHTML = "&#10074;&#10074; Pause";
     timer = setInterval(() => { if (idx >= r.orders[which].length) stop(); else { idx++; draw(); } }, 420); };
   idx = r.orders[which].length; draw(); wireTabs();
+  $("#tplay").click();                    // animate the first traversal automatically
 }
 
 /* -------------------------------------------------------------- huffman */
@@ -237,4 +243,8 @@ function graph(fig) {
 }
 
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => bridge && show(b.dataset.view)));
+window.addEventListener("error", (e) => {
+  const b = document.createElement("div"); b.className = "message"; b.style.cssText = "position:fixed;bottom:12px;right:12px;max-width:420px;z-index:60";
+  b.textContent = "Something went wrong in the page: " + e.message + " (try a hard refresh with Ctrl+F5)"; document.body.appendChild(b);
+});
 boot();
